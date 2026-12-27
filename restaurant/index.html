@@ -3,46 +3,249 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Bon Goût - Restaurant</title>
+  <meta name="description" content="ÉLÉA, une expérience gastronomique méditerranéenne raffinée.">
+  <title>ÉLÉA — Cuisine méditerranéenne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Le Bon Goût</h1>
-    <p>Cuisine tunisienne &amp; méditerranéenne</p>
+  <header class="site-header" id="top">
+    <nav class="navbar container" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="ÉLÉA, accueil">ÉLÉA<span>.</span></a>
+
+      <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" href="#accueil">Accueil</a></li>
+        <li><a class="nav-link" href="#histoire">Notre histoire</a></li>
+        <li><a class="nav-link" href="#carte">La carte</a></li>
+        <li><a class="nav-link" href="#reservation">Réservation</a></li>
+      </ul>
+      <a class="nav-cta" href="#reservation">Réserver une table <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
-  <nav>
-    <a href="#menu">Menu</a>
-    <a href="#horaires">Horaires</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
   <main>
-    <section id="menu">
-      <h2>Notre Menu</h2>
-      <div class="items">
-        <div class="item"><h3>Couscous royal</h3><p>18 DT</p></div>
-        <div class="item"><h3>Ojja merguez</h3><p>14 DT</p></div>
-        <div class="item"><h3>Salade tunisienne</h3><p>8 DT</p></div>
-        <div class="item"><h3>Brik à l'œuf</h3><p>6 DT</p></div>
-      </div>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <span class="hero-overlay"></span>
+      <header class="hero-content container">
+        <p class="eyebrow hero-eyebrow">RESTAURANT • TUNIS</p>
+        <h1 id="hero-title">L’art de savourer<br><em>l’instant.</em></h1>
+        <p class="hero-description">Une cuisine méditerranéenne inspirée par les saisons, les rencontres et le plaisir des belles choses.</p>
+        <section class="hero-actions">
+          <a class="button button-primary" href="#carte">Découvrir la carte</a>
+          <a class="text-link light-link" href="#histoire">Notre philosophie <span aria-hidden="true">↗</span></a>
+        </section>
+      </header>
+      <aside class="hero-note"><span></span> UNE EXPÉRIENCE À PARTAGER</aside>
+      <a class="scroll-cue" href="#histoire" aria-label="Défiler vers la section suivante">↓</a>
     </section>
 
-    <section id="horaires">
-      <h2>Horaires</h2>
-      <p>Lundi - Dimanche : 11h00 - 23h00</p>
+    <section class="intro section-space" id="histoire">
+      <section class="container intro-grid">
+        <article class="intro-copy">
+          <p class="eyebrow">BIENVENUE CHEZ ÉLÉA</p>
+          <h2>Le goût des choses<br><em>bien faites.</em></h2>
+          <p class="body-copy">Chez ÉLÉA, nous croyons qu’un repas est bien plus qu’une assiette. C’est un moment suspendu, une table qui rassemble et une cuisine qui raconte son terroir avec élégance.</p>
+          <p class="body-copy">Notre chef revisite les saveurs méditerranéennes avec des produits de saison, des gestes précis et une vraie passion du partage.</p>
+          <a class="text-link dark-link" href="#reservation">Vivre l’expérience <span aria-hidden="true">↗</span></a>
+        </article>
+        <figure class="intro-image-wrap">
+          <img class="intro-image" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1100&q=85" alt="Table élégamment dressée dans un restaurant gastronomique">
+          <figcaption class="image-caption"><span>01 / 03</span><span>L’élégance dans la simplicité</span></figcaption>
+        </figure>
+      </section>
     </section>
 
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>Tél : +216 12 345 678</p>
-      <p>Adresse : Rue de la Medina, Tunis</p>
+    <section class="menu-section section-space" id="carte">
+      <section class="container">
+        <header class="section-heading">
+          <hgroup>
+            <p class="eyebrow">UNE SÉLECTION DU CHEF</p>
+            <h2>La carte <em>ÉLÉA.</em></h2>
+          </hgroup>
+          <p class="section-side-note">Des ingrédients de saison.<br>Des associations délicates.</p>
+        </header>
+
+        <section class="menu-grid">
+          <article class="menu-card">
+            <figure class="menu-image">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85" alt="Salade méditerranéenne fraîche et colorée">
+              <span class="menu-number">01</span>
+            </figure>
+            <section class="menu-card-info">
+              <hgroup><h3>Jardin méditerranéen</h3><p>Légumes de saison, feta, herbes fraîches et agrumes.</p></hgroup>
+              <span class="price">28 DT</span>
+            </section>
+            <span class="menu-category">ENTRÉE</span>
+          </article>
+
+          <article class="menu-card">
+            <figure class="menu-image">
+              <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=900&q=85" alt="Plat raffiné de poisson accompagné de légumes">
+              <span class="menu-number">02</span>
+            </figure>
+            <section class="menu-card-info">
+              <hgroup><h3>Filet de la mer</h3><p>Poisson du jour, écrasé de pommes de terre et citron confit.</p></hgroup>
+              <span class="price">52 DT</span>
+            </section>
+            <span class="menu-category">PLAT</span>
+          </article>
+
+          <article class="menu-card">
+            <figure class="menu-image">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Viande grillée présentée dans une assiette gastronomique">
+              <span class="menu-number">03</span>
+            </figure>
+            <section class="menu-card-info">
+              <hgroup><h3>Pièce du terroir</h3><p>Pièce de bœuf, jus réduit et légumes rôtis.</p></hgroup>
+              <span class="price">64 DT</span>
+            </section>
+            <span class="menu-category">PLAT</span>
+          </article>
+
+          <article class="menu-card">
+            <figure class="menu-image">
+              <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=900&q=85" alt="Pâtes fraîches avec une sauce et des herbes">
+              <span class="menu-number">04</span>
+            </figure>
+            <section class="menu-card-info">
+              <hgroup><h3>Ravioles maison</h3><p>Farce ricotta, sauce douce à la sauge et parmesan.</p></hgroup>
+              <span class="price">46 DT</span>
+            </section>
+            <span class="menu-category">PLAT</span>
+          </article>
+
+          <article class="menu-card">
+            <figure class="menu-image">
+              <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=85" alt="Dessert frais aux fruits rouges">
+              <span class="menu-number">05</span>
+            </figure>
+            <section class="menu-card-info">
+              <hgroup><h3>Nuage de saison</h3><p>Crème légère, fruits frais et biscuit croustillant.</p></hgroup>
+              <span class="price">24 DT</span>
+            </section>
+            <span class="menu-category">DESSERT</span>
+          </article>
+
+          <article class="menu-card">
+            <figure class="menu-image">
+              <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=85" alt="Boisson fraîche servie dans un verre">
+              <span class="menu-number">06</span>
+            </figure>
+            <section class="menu-card-info">
+              <hgroup><h3>Signature ÉLÉA</h3><p>Infusion maison, agrumes et notes florales.</p></hgroup>
+              <span class="price">18 DT</span>
+            </section>
+            <span class="menu-category">BOISSON</span>
+          </article>
+        </section>
+        <p class="menu-disclaimer">* Menu et prix fictifs créés pour le projet pédagogique.</p>
+      </section>
+    </section>
+
+    <section class="quote-section">
+      <span class="quote-overlay"></span>
+      <section class="quote-content container">
+        <p class="eyebrow">NOTRE PHILOSOPHIE</p>
+        <blockquote>« La vraie générosité<br>se trouve dans <em>les détails.</em> »</blockquote>
+        <span class="quote-line"></span>
+        <p>ÉLÉA — CUISINE & ART DE RECEVOIR</p>
+      </section>
+    </section>
+
+    <section class="reservation-section section-space" id="reservation">
+      <section class="container reservation-grid">
+        <article class="reservation-copy">
+          <p class="eyebrow">VOTRE TABLE VOUS ATTEND</p>
+          <h2>Un moment<br>à <em>partager.</em></h2>
+          <p class="body-copy">Pour un dîner à deux, une célébration ou simplement le plaisir de se retrouver, nous serons ravis de vous accueillir.</p>
+          <ul class="contact-details">
+            <li><span class="detail-label">ADRESSE</span><p>Les Berges du Lac, Tunis, Tunisie</p></li>
+            <li><span class="detail-label">TÉLÉPHONE</span><p>+216 70 000 000</p></li>
+            <li><span class="detail-label">EMAIL</span><p>bonjour@elea-restaurant.tn</p></li>
+          </ul>
+        </article>
+
+        <form class="booking-form" id="booking-form" novalidate>
+          <p class="form-kicker">RÉSERVATION</p>
+          <h3>Réservez votre expérience</h3>
+          <section class="form-field">
+            <label for="customer-name">Nom complet</label>
+            <input type="text" id="customer-name" name="name" placeholder="Votre nom" autocomplete="name" required minlength="2">
+            <small class="field-error" id="name-error"></small>
+          </section>
+          <section class="form-row">
+            <section class="form-field">
+              <label for="booking-date">Date souhaitée</label>
+              <input type="date" id="booking-date" name="date" required>
+              <small class="field-error" id="date-error"></small>
+            </section>
+            <section class="form-field">
+              <label for="guest-count">Nombre de personnes</label>
+              <select id="guest-count" name="guests" required>
+                <option value="">Choisir</option>
+                <option value="1">1 personne</option>
+                <option value="2">2 personnes</option>
+                <option value="3">3 personnes</option>
+                <option value="4">4 personnes</option>
+                <option value="5">5 personnes</option>
+                <option value="6">6 personnes</option>
+                <option value="7">7 personnes</option>
+                <option value="8">8 personnes</option>
+              </select>
+              <small class="field-error" id="guests-error"></small>
+            </section>
+          </section>
+          <section class="form-field">
+            <label for="customer-email">Adresse e-mail (facultatif)</label>
+            <input type="email" id="customer-email" name="email" placeholder="nom@exemple.com" autocomplete="email">
+            <small class="field-error" id="email-error"></small>
+          </section>
+          <button class="button button-primary form-submit" type="submit">Envoyer la demande <span aria-hidden="true">↗</span></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+          <p class="form-note">Ceci est une démonstration front-end : aucune réservation réelle n’est transmise.</p>
+        </form>
+      </section>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Le Bon Goût - <a href="../index.html">Retour à l'accueil</a></p>
+  <footer class="site-footer">
+    <section class="container footer-main">
+      <section class="footer-brand-block">
+        <a class="brand footer-brand" href="#accueil">ÉLÉA<span>.</span></a>
+        <p>L’art de savourer l’instant.</p>
+      </section>
+      <section class="footer-column">
+        <h3>HORAIRES</h3>
+        <p>Mardi – Dimanche</p>
+        <p>12h00 – 14h30</p>
+        <p>19h00 – 23h00</p>
+      </section>
+      <section class="footer-column">
+        <h3>NOUS TROUVER</h3>
+        <p>Les Berges du Lac</p>
+        <p>Tunis, Tunisie</p>
+        <p>+216 70 000 000</p>
+      </section>
+      <nav class="footer-column" aria-label="Explorer">
+        <h3>EXPLORER</h3>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#carte">La carte</a>
+        <a href="#reservation">Réservation</a>
+      </nav>
+    </section>
+    <section class="container footer-bottom">
+      <span>© 2026 ÉLÉA. Projet pédagogique.</span>
+      <a href="#top">Retour en haut ↑</a>
+    </section>
   </footer>
 </body>
 </html>
