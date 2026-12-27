@@ -72,7 +72,7 @@ function addTask(taskText) {
   const cleanText = taskText.trim();
 
   if (!cleanText) {
-    formFeedback.textContent = 'Veuillez saisir une tâche avant de l\'ajouter.';
+    formFeedback.textContent = 'Veuillez saisir une tâche avant de l’ajouter.';
     taskInput.focus();
     return;
   }
