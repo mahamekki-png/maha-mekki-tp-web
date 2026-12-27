@@ -1,2 +1,0 @@
-Remplacez ce fichier par votre vraie photo nommée "photo.jpg".
-(Le fichier photo.jpg est binaire et doit être ajouté manuellement via GitHub ou Git.)
