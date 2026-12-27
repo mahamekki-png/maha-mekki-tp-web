@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>🔁 Convertisseur</h1>
+
+    <label for="mode">Type de conversion</label>
+    <select id="mode">
+      <option value="dinar-euro">Dinar → Euro</option>
+      <option value="euro-dinar">Euro → Dinar</option>
+      <option value="celsius-fahrenheit">Celsius → Fahrenheit</option>
+      <option value="fahrenheit-celsius">Fahrenheit → Celsius</option>
+      <option value="km-miles">Kilomètres → Miles</option>
+    </select>
+
+    <label for="value">Valeur</label>
+    <input type="number" id="value" placeholder="Entrez une valeur" step="any">
+
+    <button id="convert">Convertir</button>
+
+    <p class="result" id="result"></p>
+
+    <a class="back" href="../index.html">← Retour à l'accueil</a>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre - Feuille - Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <h1>✊ ✋ ✌️ Pierre - Feuille - Ciseaux</h1>
+
+    <div class="score">
+      <div>Vous : <span id="player-score">0</span></div>
+      <div>Ordinateur : <span id="cpu-score">0</span></div>
+    </div>
+
+    <div class="choices">
+      <button data-choice="pierre">✊ Pierre</button>
+      <button data-choice="feuille">✋ Feuille</button>
+      <button data-choice="ciseaux">✌️ Ciseaux</button>
+    </div>
+
+    <p class="result" id="result">Choisissez pour commencer !</p>
+
+    <button id="reset" class="reset">Réinitialiser</button>
+
+    <a class="back" href="../index.html">← Retour à l'accueil</a>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

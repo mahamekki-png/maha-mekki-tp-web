@@ -1,0 +1,63 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #eef1f7;
+  color: #222;
+  padding: 30px 15px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.photo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #4a6cf7;
+  background: #dde3f0;
+}
+
+.job { color: #4a6cf7; font-weight: 600; }
+
+section { margin-bottom: 24px; }
+
+h2 {
+  color: #4a6cf7;
+  border-bottom: 2px solid #e3e8f5;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.skills li {
+  background: #4a6cf7;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+a { color: #4a6cf7; }
+
+footer { text-align: center; margin-top: 20px; }
