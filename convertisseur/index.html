@@ -3,32 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Convertisseur</title>
+  <title>Convertisseur d’unités</title>
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <div class="app">
-    <h1>🔁 Convertisseur</h1>
+  <main class="converter">
+    <header>
+      <h1>Convertisseur d’unités</h1>
+      <p>Longueur, masse et température.</p>
+    </header>
 
-    <label for="mode">Type de conversion</label>
-    <select id="mode">
-      <option value="dinar-euro">Dinar → Euro</option>
-      <option value="euro-dinar">Euro → Dinar</option>
-      <option value="celsius-fahrenheit">Celsius → Fahrenheit</option>
-      <option value="fahrenheit-celsius">Fahrenheit → Celsius</option>
-      <option value="km-miles">Kilomètres → Miles</option>
-    </select>
+    <section class="panel" aria-label="Conversion">
+      <label for="category">Catégorie</label>
+      <select id="category">
+        <option value="length">Longueur</option>
+        <option value="mass">Masse</option>
+        <option value="temperature">Température</option>
+      </select>
 
-    <label for="value">Valeur</label>
-    <input type="number" id="value" placeholder="Entrez une valeur" step="any">
+      <label for="value">Valeur à convertir</label>
+      <input type="text" id="value" inputmode="decimal" autocomplete="off" value="1" aria-describedby="error">
+      <p class="error" id="error" role="alert"></p>
 
-    <button id="convert">Convertir</button>
+      <section class="units" aria-label="Unités">
+        <p>
+          <label for="from">De</label>
+          <select id="from"></select>
+        </p>
+        <button type="button" id="swap" aria-label="Inverser les unités">⇄</button>
+        <p>
+          <label for="to">Vers</label>
+          <select id="to"></select>
+        </p>
+      </section>
 
-    <p class="result" id="result"></p>
-
-    <a class="back" href="../index.html">← Retour à l'accueil</a>
-  </div>
-
-  <script src="js/script.js"></script>
+      <output class="result" id="result" for="value from to"></output>
+    </section>
+  </main>
 </body>
 </html>

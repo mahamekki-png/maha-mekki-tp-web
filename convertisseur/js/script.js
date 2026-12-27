@@ -1,40 +1,82 @@
-// Convertisseur : devises, températures et distances
+// Chaque valeur indique combien d'unités de base vaut l'unité (mètre ou kilogramme).
+const factors = {
+  length: { mm: 0.001, cm: 0.01, m: 1, km: 1000 },
+  mass: { mg: 0.000001, g: 0.001, kg: 1, t: 1000 }
+};
+const temperatureUnits = ["°C", "°F", "K"];
 
-document.addEventListener('DOMContentLoaded', () => {
-  const mode = document.getElementById('mode');
-  const valueInput = document.getElementById('value');
-  const button = document.getElementById('convert');
-  const result = document.getElementById('result');
+const category = document.querySelector("#category");
+const valueInput = document.querySelector("#value");
+const fromUnit = document.querySelector("#from");
+const toUnit = document.querySelector("#to");
+const swapButton = document.querySelector("#swap");
+const errorMessage = document.querySelector("#error");
+const result = document.querySelector("#result");
 
-  const TND_TO_EUR = 0.30; // taux approximatif, à ajuster
+// Remplit les deux listes selon la catégorie choisie.
+function fillUnits() {
+  const units = category.value === "temperature"
+    ? temperatureUnits
+    : Object.keys(factors[category.value]);
 
-  function convert() {
-    const v = parseFloat(valueInput.value);
-    if (isNaN(v)) {
-      result.textContent = 'Veuillez entrer une valeur valide.';
-      return;
-    }
+  fromUnit.replaceChildren(...units.map((unit) => new Option(unit)));
+  toUnit.replaceChildren(...units.map((unit) => new Option(unit)));
+  toUnit.selectedIndex = 1;
+}
 
-    let out = '';
-    switch (mode.value) {
-      case 'dinar-euro':
-        out = v + ' TND = ' + (v * TND_TO_EUR).toFixed(2) + ' EUR';
-        break;
-      case 'euro-dinar':
-        out = v + ' EUR = ' + (v / TND_TO_EUR).toFixed(2) + ' TND';
-        break;
-      case 'celsius-fahrenheit':
-        out = v + ' °C = ' + (v * 9 / 5 + 32).toFixed(1) + ' °F';
-        break;
-      case 'fahrenheit-celsius':
-        out = v + ' °F = ' + ((v - 32) * 5 / 9).toFixed(1) + ' °C';
-        break;
-      case 'km-miles':
-        out = v + ' km = ' + (v * 0.621371).toFixed(2) + ' miles';
-        break;
-    }
-    result.textContent = out;
+// La température passe d'abord par les degrés Celsius.
+function convertTemperature(value, from, to) {
+  let celsius = value;
+  if (from === "°F") celsius = (value - 32) * 5 / 9;
+  if (from === "K") celsius = value - 273.15;
+
+  if (to === "°F") return celsius * 9 / 5 + 32;
+  if (to === "K") return celsius + 273.15;
+  return celsius;
+}
+
+// Vérifie la saisie, convertit et affiche le résultat.
+function convert() {
+  const text = valueInput.value.trim().replace(",", ".");
+  const value = Number(text);
+  let error = "";
+
+  if (text === "") {
+    error = "Saisissez une valeur.";
+  } else if (!Number.isFinite(value)) {
+    error = "Saisissez un nombre, par exemple 12,5.";
   }
 
-  button.addEventListener('click', convert);
+  errorMessage.textContent = error;
+  if (error) {
+    result.textContent = "";
+    return;
+  }
+
+  const from = fromUnit.value;
+  const to = toUnit.value;
+  const converted = category.value === "temperature"
+    ? convertTemperature(value, from, to)
+    : value * factors[category.value][from] / factors[category.value][to];
+
+  const format = (number) =>
+    number.toLocaleString("fr-FR", { maximumSignificantDigits: 7 });
+  result.textContent = `${format(value)} ${from} = ${format(converted)} ${to}`;
+}
+
+category.addEventListener("change", () => {
+  fillUnits();
+  convert();
 });
+
+swapButton.addEventListener("click", () => {
+  [fromUnit.value, toUnit.value] = [toUnit.value, fromUnit.value];
+  convert();
+});
+
+valueInput.addEventListener("input", convert);
+fromUnit.addEventListener("change", convert);
+toUnit.addEventListener("change", convert);
+
+fillUnits();
+convert();
