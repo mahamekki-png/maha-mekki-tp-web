@@ -3,31 +3,166 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pierre - Feuille - Ciseaux</title>
+  <meta name="description" content="Un jeu Pierre-Feuille-Ciseaux élégant et amusant. Défiez l'ordinateur !">
+  <meta name="theme-color" content="#f7f1e9">
+  <title>THE PLAYROOM — Pierre, Feuille, Ciseaux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-<body>
-  <div class="app">
-    <h1>✊ ✋ ✌️ Pierre - Feuille - Ciseaux</h1>
+<body class="page-shell">
+  <a class="skip-link" href="#game">Passer au jeu</a>
+  
+    <header class="topbar">
+      <a class="wordmark" href="#accueil" aria-label="The Playroom, accueil">PLAY<span>ROOM</span><i>.</i></a>
+      <p class="topbar-label">LE CLASSIQUE, VERSION CLUB</p>
+      <nav class="topbar-nav" aria-label="Navigation principale">
+        <a class="topbar-link" href="#game">JOUER <span aria-hidden="true">↓</span></a>
+        <a class="topbar-link" href="#regles">COMMENT JOUER <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-    <div class="score">
-      <div>Vous : <span id="player-score">0</span></div>
-      <div>Ordinateur : <span id="cpu-score">0</span></div>
-    </div>
+    <main id="accueil">
+      <section class="game-intro" aria-labelledby="page-title">
+        <header class="intro-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> UN DUEL. TROIS CHOIX. CINQ POINTS.</p>
+          <h1 id="page-title">Pierre.<br>Feuille.<br><span>Ciseaux.</span></h1>
+          <p class="intro-description">Le jeu est simple. La revanche est personnelle. Défiez l’ordinateur et soyez le premier à atteindre 5 points.</p>
+          <a class="scroll-link" href="#game">ENTRER DANS LE JEU <span aria-hidden="true">↓</span></a>
+        </header>
+        <aside class="intro-art" aria-hidden="true">
+          <span class="art-orbit orbit-one"></span>
+          <span class="art-orbit orbit-two"></span>
+          <span class="art-sticker sticker-rock">✊</span>
+          <span class="art-sticker sticker-paper">✋</span>
+          <span class="art-sticker sticker-scissors">✌️</span>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✦</span>
+          <span class="art-caption">CHOISIS<br>TON CAMP</span>
+        </aside>
+      </section>
 
-    <div class="choices">
-      <button data-choice="pierre">✊ Pierre</button>
-      <button data-choice="feuille">✋ Feuille</button>
-      <button data-choice="ciseaux">✌️ Ciseaux</button>
-    </div>
+      <section class="game-section" id="game" aria-labelledby="game-title">
+        <header class="game-heading">
+          <hgroup>
+            <p class="eyebrow">À TOI DE JOUER</p>
+            <h2 id="game-title">Le grand <em>duel.</em></h2>
+          </hgroup>
+          <span class="round-pill"><span class="live-dot"></span> PREMIER À 5</span>
+        </header>
 
-    <p class="result" id="result">Choisissez pour commencer !</p>
+        <section class="scoreboard" aria-label="Tableau des scores">
+          <article class="score-card player-score-card">
+            <header class="score-card-top"><span class="score-label">JOUEUR</span><span class="score-symbol">✦</span></header>
+            <p class="score-number" id="player-score" aria-live="polite">0</p>
+            <p class="score-caption">C’EST TON SCORE</p>
+          </article>
+          <span class="score-divider"><span>VS</span></span>
+          <article class="score-card computer-score-card">
+            <header class="score-card-top"><span class="score-label">ORDINATEUR</span><span class="score-symbol">⌘</span></header>
+            <p class="score-number" id="computer-score" aria-live="polite">0</p>
+            <p class="score-caption">SON SCORE</p>
+          </article>
+        </section>
 
-    <button id="reset" class="reset">Réinitialiser</button>
+        <section class="arena" id="arena" aria-label="Résultat de la manche">
+          <header class="arena-topline">
+            <span>TON CHOIX</span>
+            <span class="arena-round" id="round-number">MANCHE 01</span>
+            <span>SON CHOIX</span>
+          </header>
+          <section class="versus-stage">
+            <output class="choice-display" id="player-choice" aria-label="Ton choix">
+              <span class="choice-emoji">?</span>
+            </output>
+            <span class="versus-mark">VS</span>
+            <output class="choice-display computer-display" id="computer-choice" aria-label="Choix de l'ordinateur">
+              <span class="choice-emoji">?</span>
+            </output>
+          </section>
+          <section class="result-panel" aria-live="polite" aria-atomic="true">
+            <p class="result-title" id="result-title">À TOI DE LANCER LA PARTIE</p>
+            <p class="result-description" id="result-description">Choisis ton arme ci-dessous pour commencer.</p>
+          </section>
+        </section>
 
-    <a class="back" href="../index.html">← Retour à l'accueil</a>
-  </div>
+        <section class="choice-area" aria-labelledby="choice-title">
+          <header class="choice-heading">
+            <h3 id="choice-title">Fais ton choix</h3>
+            <p>Une seule réponse. Aucun regret.</p>
+          </header>
+          <section class="choices" role="group" aria-label="Choisir pierre, feuille ou ciseaux">
+            <button class="choice-button" type="button" data-choice="rock" aria-label="Choisir la pierre">
+              <span class="choice-icon" aria-hidden="true">✊</span>
+              <span class="choice-name">PIERRE</span>
+              <span class="choice-hint">La force brute</span>
+            </button>
+            <button class="choice-button" type="button" data-choice="paper" aria-label="Choisir la feuille">
+              <span class="choice-icon" aria-hidden="true">✋</span>
+              <span class="choice-name">FEUILLE</span>
+              <span class="choice-hint">Le coup malin</span>
+            </button>
+            <button class="choice-button" type="button" data-choice="scissors" aria-label="Choisir les ciseaux">
+              <span class="choice-icon" aria-hidden="true">✌️</span>
+              <span class="choice-name">CISEAUX</span>
+              <span class="choice-hint">La précision</span>
+            </button>
+          </section>
+          <p class="keyboard-note">Choisis une carte pour jouer la prochaine manche.</p>
+        </section>
 
-  <script src="js/script.js"></script>
+        <section class="match-footer" aria-label="Progression et actions">
+          <section class="progress-block">
+            <header class="progress-labels"><span>PROGRESSION VERS 5 POINTS</span><span id="progress-text">0 / 5</span></header>
+            <span class="progress-track" role="progressbar" aria-label="Progression du joueur vers cinq points" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="player-progress">
+              <span id="progress-fill"></span>
+            </span>
+          </section>
+          <button class="reset-button" type="button" id="reset-button"><span aria-hidden="true">↻</span> RÉINITIALISER</button>
+        </section>
+
+        <section class="history-section" aria-labelledby="history-title">
+          <header class="history-heading">
+            <hgroup><p class="eyebrow">LES TRACES DU DUEL</p><h3 id="history-title">Historique <em>des manches</em></h3></hgroup>
+            <span class="history-count" id="history-count">00 MANCHE</span>
+          </header>
+          <ol class="history-list" id="history-list" aria-label="Historique des manches" aria-live="polite">
+            <li class="history-empty" id="history-empty">Ton histoire commence au prochain choix. À toi de jouer !</li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="rules-section" id="regles" aria-labelledby="rules-title">
+        <header class="rules-heading">
+          <p class="eyebrow">RAPPEL EXPRESS</p>
+          <h2 id="rules-title">Les règles du <em>jeu.</em></h2>
+        </header>
+        <section class="rules-grid">
+          <article class="rule-card"><span class="rule-emoji" aria-hidden="true">✊</span><h3>La pierre</h3><p>Écrase les ciseaux.</p></article>
+          <article class="rule-card"><span class="rule-emoji" aria-hidden="true">✋</span><h3>La feuille</h3><p>Enveloppe la pierre.</p></article>
+          <article class="rule-card"><span class="rule-emoji" aria-hidden="true">✌️</span><h3>Les ciseaux</h3><p>Coupent la feuille.</p></article>
+        </section>
+        <p class="rules-footnote">Même choix des deux côtés ? C’est une égalité : personne ne marque de point.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark footer-wordmark" href="#accueil">PLAY<span>ROOM</span><i>.</i></a>
+      <p>UN GRAND CLASSIQUE, UN PETIT DUEL.</p>
+      <a href="#accueil">RETOUR EN HAUT ↑</a>
+    </footer>
+  
+
+  <dialog class="winner-dialog" id="winner-dialog" aria-labelledby="winner-title" aria-describedby="winner-description">
+    <section class="winner-modal">
+      <p class="eyebrow">FIN DE LA PARTIE</p>
+      <span class="winner-icon" id="winner-icon" aria-hidden="true">🏆</span>
+      <h2 id="winner-title">Bien joué !</h2>
+      <p id="winner-description">Tu as remporté le duel.</p>
+      <button class="play-again-button" type="button" id="play-again-button">REJOUER <span aria-hidden="true">↻</span></button>
+    </section>
+  </dialog>
 </body>
 </html>
