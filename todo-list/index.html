@@ -3,24 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>To-Do List</title>
+  <meta name="description" content="Une application élégante pour organiser vos tâches et suivre vos priorités.">
+  <meta name="theme-color" content="#211923">
+  <title>Atelier — To-do list</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
 <body>
-  <div class="app">
-    <h1>📝 Ma To-Do List</h1>
+  <a class="skip-link" href="#main-content">Aller au contenu</a>
 
-    <form id="todo-form">
-      <input type="text" id="todo-input" placeholder="Nouvelle tâche..." required>
-      <button type="submit">Ajouter</button>
-    </form>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Atelier, accueil">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span>ATELIER<span class="brand-period">.</span></span>
+    </a>
+    <p class="header-note">MAKE SPACE FOR WHAT MATTERS</p>
+  </header>
 
-    <ul id="todo-list"></ul>
-    <p id="empty-msg" class="empty">Aucune tâche pour le moment.</p>
+  <main id="main-content">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">VOTRE ESPACE PERSONNEL</p>
+      <h1 id="page-title">Less noise.<br><em>More focus.</em></h1>
+      <p class="intro-copy">Une chose à la fois. Organisez vos idées, avancez à votre rythme et gardez l'essentiel en vue.</p>
+      <p class="today-label" id="today-label">VOTRE JOURNÉE</p>
+    </section>
 
-    <a class="back" href="../index.html">← Retour à l'accueil</a>
-  </div>
+    <section class="todo-panel" aria-labelledby="tasks-heading">
+      <header class="panel-heading">
+        <hgroup>
+          <p class="eyebrow">THE DAILY EDIT</p>
+          <h2 id="tasks-heading">Ma liste</h2>
+        </hgroup>
+        <p class="task-counter"><strong id="remaining-count">0</strong><span>à faire</span></p>
+      </header>
 
-  <script src="js/script.js"></script>
+      <form class="task-form" id="task-form">
+        <label class="visually-hidden" for="task-input">Nouvelle tâche</label>
+        <input
+          id="task-input"
+          name="task"
+          type="text"
+          maxlength="120"
+          placeholder="Ajouter une nouvelle tâche..."
+          autocomplete="off"
+          aria-describedby="form-feedback"
+          required
+        >
+        <button class="add-button" type="submit">
+          <span aria-hidden="true">+</span>
+          <span>Ajouter</span>
+        </button>
+      </form>
+      <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+
+      <nav class="filter-bar" aria-label="Filtrer les tâches">
+        <section class="filter-options" role="group" aria-label="Filtres">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Toutes</button>
+          <button class="filter-button" type="button" data-filter="active" aria-pressed="false">Actives</button>
+          <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Terminées</button>
+        </section>
+        <button class="clear-button" id="clear-completed" type="button">Effacer les terminées</button>
+      </nav>
+
+      <section class="task-area" aria-label="Liste des tâches">
+        <ul class="task-list" id="task-list" aria-live="polite" aria-relevant="additions removals text"></ul>
+        <section class="empty-state" id="empty-state" aria-live="polite">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <h3 id="empty-title">Votre espace est libre.</h3>
+          <p id="empty-copy">Ajoutez une tâche pour commencer votre journée.</p>
+        </section>
+      </section>
+
+      <footer class="panel-footer">
+        <p><span class="footer-dot" aria-hidden="true"></span> Vos tâches sont sauvegardées automatiquement sur cet appareil.</p>
+        <button class="reset-button" id="reset-list" type="button">Tout réinitialiser</button>
+      </footer>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>ATELIER<span class="brand-period">.</span> <span>MAKE EVERY MOMENT COUNT.</span></p>
+    <p class="footer-year">A LITTLE MORE INTENTION, EVERY DAY.</p>
+  </footer>
 </body>
 </html>
